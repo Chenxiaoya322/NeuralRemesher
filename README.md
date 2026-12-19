@@ -1,4 +1,4 @@
-# NeuralQuad
+# NeuralRemesher
 
 在 Blender 中提交三角网格，用 NeurCross 训练方向场，再用本地 PyQuadWild 提取四边网格。已有 OBJ 和方向场时，可以直接在本地提取。
 
@@ -35,3 +35,7 @@ blender --command extension validate blender_extension.zip
 ## 许可与来源
 
 [许可文件](LICENSE)为 GPL v3 正文。插件清单声明 GPL-3.0-or-later，运行时元数据声明 GPL-3.0-only。其他组件见[第三方说明](THIRD_PARTY.md)。
+
+## Acknowledgments
+
+Field training is based on [QiujieDong/NeurCross](https://github.com/QiujieDong/NeurCross). Quad extraction uses [dickoah/pyquadwild](https://github.com/dickoah/pyquadwild). This repository integrates these components with Blender and includes locally adapted upstream sources. See [THIRD_PARTY.md](THIRD_PARTY.md).
