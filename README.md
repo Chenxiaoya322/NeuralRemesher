@@ -1,27 +1,35 @@
 # NeuralRemesher
 
-在 Blender 中提交三角网格，用 NeurCross 训练方向场，再用本地 PyQuadWild 提取四边网格。已有 OBJ 和方向场时，可以直接在本地提取。
+在 Blender 中提交三角网格，在云端用部署好的 NeurCross 训练方向场，再用本地 pyquadwild 提取器提取四边形网格。已有 OBJ 和方向场时，可以直接在本地提取。
 
-## 安装（Windows PowerShell）
+<img width="3442" height="4590" alt="ce31307f583507ea9dad548a1b6d5a42" src="https://github.com/user-attachments/assets/0ee9f923-fae5-4ecc-9bba-d26d3973a592" />
 
-下载并解压整个仓库，或克隆仓库。在包含 `blender_extension` 和 `Neurcross` 的目录执行以下命令。需要 Python 3.10+，建议使用独立环境。
 
-```powershell
-Set-Location Neurcross
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -U pip
-.\.venv\Scripts\python.exe -m pip install -e .
-[Environment]::SetEnvironmentVariable("NEURALQUAD_ROOT", "$PWD", "User")
-.\.venv\Scripts\python.exe -m neuralquad --help
-```
+## AutoDL 云端部署
 
-关闭并重新启动 Blender 4.2 或以上版本。在偏好设置的扩展菜单中选择从磁盘安装，选择 Release 中的 `blender_extension.zip`。在 3D 视图侧栏打开 NeuralQuad，选择三角网格 OBJ 和对应的方向场，设置目标四边面数，点击 local extract。任务完成后点击 Import。目标面数为近似值。
+将 Neurcross 目录上传至 AutoDL 实例，在云端安装 NeurCross 训练依赖并启动 NeuralQuad 服务。
 
-插件会在 NEURALQUAD_ROOT 下寻找 .venv。如需使用其他解释器，把 NEURALQUAD_PYTHON 设为其可执行文件的绝对路径。移动仓库后更新环境变量。Linux 和 macOS 使用 .venv/bin/python，并在启动 Blender 前导出 NEURALQUAD_ROOT。当前实测平台为 Windows。
+### 1. 启动服务
 
-## 训练与服务
+在云端 Neurcross 目录执行：
 
-参见[运行时说明](Neurcross/README.md)。项目内附两个后端的源码，克隆后无需初始化子模块。
+    pip install -e .
+    pip install -e ./NeurCross
+    export NC_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+    echo "$NC_TOKEN"
+    uvicorn neuralquad.cloud_service:app --host 0.0.0.0 --port 8000
+
+使用 AutoDL 支持的端口映射或访问服务，将端口 8000 映射到本地可访问的地址。
+
+### 2. 配置 Blender
+
+安装 NeuralRemesher 插件后，在连接面板填写：
+
+- Service URL：AutoDL 服务映射后的可访问地址
+- Token：云端 NC_TOKEN 的值
+
+连接成功后即可提交网格并启动训练。训练完成后下载方向场，在本地使用 PyQuadWild 提取四边网格。
+
 
 ## 从源码打包插件
 
