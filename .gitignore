@@ -1,0 +1,16 @@
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.env.*
+*.zip
+nc-cloud-data/
+.ruff_cache/
+.pytest_cache/
+*.blend*
+*.pt
+*.pth
+*.ckpt

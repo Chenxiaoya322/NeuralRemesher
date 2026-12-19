@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+id = "neuralquad"
+version = "0.7.1"
+name = "NeuralQuad"
+tagline = "NeuralQuad task entry points"
+maintainer = "NeuralQuad contributors"
+type = "add-on"
+tags = ["Scene"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Connect to the configured NeuralQuad service"
+files = "Read meshes and fields and save downloads and quad meshes"
+
